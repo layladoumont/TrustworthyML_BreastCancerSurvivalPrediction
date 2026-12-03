@@ -1,0 +1,128 @@
+{
+    "dataset": {
+        "source_file": "SEER_Breast_Cancer_Dataset.csv",
+        "source_file_sha256": "1d64363e87b306bdb241cb7e105271514f74564842c02e01dbce2f4884266d09",
+        "cleaned_dataset_shape": [
+            4023,
+            15
+        ],
+        "cleaned_dataset_sha256": "b14d7b616b783a716b073261d52a05eaa3e098296b7ea2059f1a48c373159fde",
+        "task_dataset_shape": [
+            3270,
+            16
+        ],
+        "task_dataset_sha256": "b16bd2b3ff67e760218a13c632bc36fe460bcd073940800ca29ed07797156a2a",
+        "excluded_observations": 753
+    },
+    "data_preparation": {
+        "cleaning_operations": [
+            "Removed the Unnamed: 3 column",
+            "Removed leading and trailing spaces from column names",
+            "Removed duplicate rows",
+            "Checked that no missing values remained"
+        ],
+        "prediction_target": "5-year mortality",
+        "prediction_horizon_months": 60,
+        "target_definition": {
+            "0": "Survived at least 60 months",
+            "1": "Died before 60 months"
+        },
+        "excluded_group": "Patients alive with less than 60 months of follow-up",
+        "leakage_columns_removed": [
+            "Survival Months",
+            "Status",
+            "label"
+        ]
+    },
+    "train_test_split": {
+        "test_size": 0.25,
+        "random_state": 42,
+        "stratified": true,
+        "training_samples": 2452,
+        "test_samples": 818,
+        "training_class_distribution": {
+            "0": 2115,
+            "1": 337
+        },
+        "test_class_distribution": {
+            "0": 706,
+            "1": 112
+        }
+    },
+    "preprocessing": {
+        "numeric_features": [
+            "Age",
+            "Tumor Size",
+            "Regional Node Examined",
+            "Reginol Node Positive"
+        ],
+        "ordinal_features": [
+            "T Stage",
+            "N Stage",
+            "6th Stage",
+            "Grade"
+        ],
+        "binary_features": [
+            "A Stage",
+            "Estrogen Status",
+            "Progesterone Status"
+        ],
+        "nominal_features": [
+            "Race",
+            "Marital Status"
+        ],
+        "numeric_preprocessing": "StandardScaler",
+        "ordinal_preprocessing": "OrdinalEncoder followed by StandardScaler",
+        "binary_preprocessing": "OneHotEncoder with drop='first'",
+        "nominal_preprocessing": "OneHotEncoder with drop='first'",
+        "sixth_stage_included": false,
+        "rare_category_handling": {
+            "column": "Marital Status",
+            "mapping": {
+                "Separated": "Divorced"
+            }
+        }
+    },
+    "model": {
+        "selected_model": "TunedThresholdClassifierCV",
+        "base_estimator": "Pipeline",
+        "classification_threshold": 0.15339567472775956,
+        "best_cv_score": 0.39611843570023286,
+        "threshold_selection_method": "Youden index",
+        "base_model_selection_metric": "ROC AUC",
+        "base_model_parameters": {
+            "C": 0.1,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": null,
+            "max_iter": 5000,
+            "multi_class": "deprecated",
+            "n_jobs": null,
+            "penalty": "l2",
+            "random_state": 42,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+        }
+    },
+    "test_set_performance": {
+        "ROC AUC": 0.7155314144071226,
+        "Average Precision": 0.33784505900341333,
+        "F1-score": 0.38372093023255816,
+        "Recall": 0.5892857142857143,
+        "Specificity": 0.7648725212464589,
+        "Precision": 0.28448275862068967,
+        "Balanced Accuracy": 0.6770791177660866,
+        "Brier Score": 0.1066680185337227
+    },
+    "environment": {
+        "python_version": "3.13.16",
+        "pandas_version": "2.2.3",
+        "numpy_version": "2.4.6",
+        "scikit_learn_version": "1.6.1",
+        "execution_timestamp_utc": "2026-12-02T17:03:12.664381+00:00"
+    }
+}
