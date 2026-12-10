@@ -3,7 +3,6 @@
 This repository contains the code and traceability documentation for a machine learning project predicting 5-year overall mortality on the **SEER Breast Cancer dataset**. The entire workflow is designed and audited following the **FUTURE-AI** guidelines for trustworthy medical AI.
 
 ---
-
 ## Repository Contents
 
 Here is what each file in this repository contains and what you can expect when opening it:
